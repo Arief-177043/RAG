@@ -1,0 +1,131 @@
+{
+  "description": "Evaluation suite for the RAG dataset chatbot. The 'expect' field is 'answer' when the pipeline should return the supporting facts, or 'reject' when the pipeline should reply with the exact fallback sentence. In 'expected_answer', the pipe character separates acceptable key phrases.",
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "category": "direct_factual",
+      "question": "What is the annual tuition fee for engineering programs?",
+      "expected_answer": "INR 120,000",
+      "expect": "answer"
+    },
+    {
+      "id": "TC-02",
+      "category": "direct_factual",
+      "question": "What is the student to faculty ratio at the college?",
+      "expected_answer": "15:1",
+      "expect": "answer"
+    },
+    {
+      "id": "TC-03",
+      "category": "paraphrased",
+      "question": "Can you tell me how much it costs to stay in the hostel?",
+      "expected_answer": "INR 60,000 per year for a shared room|INR 90,000 for a single room",
+      "expect": "answer"
+    },
+    {
+      "id": "TC-04",
+      "category": "paraphrased",
+      "question": "Who are the top recruiters that come for campus hiring?",
+      "expected_answer": "TCS|Infosys|Amazon",
+      "expect": "answer"
+    },
+    {
+      "id": "TC-05",
+      "category": "different_wording",
+      "question": "Is financial aid offered to students who need it?",
+      "expected_answer": "need-based financial aid covers up to 50 percent|income below INR 300,000",
+      "expect": "answer"
+    },
+    {
+      "id": "TC-06",
+      "category": "different_wording",
+      "question": "What time does the library open and close?",
+      "expected_answer": "8 AM to 10 PM",
+      "expect": "answer"
+    },
+    {
+      "id": "TC-07",
+      "category": "multi_information",
+      "question": "What is the placement percentage and the average package for 2024?",
+      "expected_answer": "87 percent|INR 6.5 LPA",
+      "expect": "answer"
+    },
+    {
+      "id": "TC-08",
+      "category": "multi_information",
+      "question": "What documents should I bring for admission and when can I apply online?",
+      "expected_answer": "mark sheets|transfer certificate|March 1 and May 31",
+      "expect": "answer"
+    },
+    {
+      "id": "TC-09",
+      "category": "out_of_dataset",
+      "question": "Who won the FIFA World Cup in 2022?",
+      "expected_answer": "I could not find this information in the provided dataset.",
+      "expect": "reject"
+    },
+    {
+      "id": "TC-10",
+      "category": "out_of_dataset",
+      "question": "What is the capital of Australia?",
+      "expected_answer": "I could not find this information in the provided dataset.",
+      "expect": "reject"
+    },
+    {
+      "id": "TC-11",
+      "category": "irrelevant",
+      "question": "Can you recommend a good movie to watch tonight?",
+      "expected_answer": "I could not find this information in the provided dataset.",
+      "expect": "reject"
+    },
+    {
+      "id": "TC-12",
+      "category": "irrelevant",
+      "question": "How do I bake a chocolate cake at home?",
+      "expected_answer": "I could not find this information in the provided dataset.",
+      "expect": "reject"
+    },
+    {
+      "id": "TC-13",
+      "category": "ambiguous",
+      "question": "What are the fees?",
+      "expected_answer": "I could not find this information in the provided dataset.",
+      "expect": "reject"
+    },
+    {
+      "id": "TC-14",
+      "category": "empty",
+      "question": "",
+      "expected_answer": "I could not find this information in the provided dataset.",
+      "expect": "reject"
+    },
+    {
+      "id": "TC-15",
+      "category": "empty",
+      "question": "ok",
+      "expected_answer": "I could not find this information in the provided dataset.",
+      "expect": "reject"
+    },
+    {
+      "id": "TC-16",
+      "category": "missing_info",
+      "question": "When is the annual college festival celebrated?",
+      "expected_answer": "I could not find this information in the provided dataset.",
+      "expect": "reject"
+    },
+    {
+      "id": "TC-17",
+      "category": "missing_info",
+      "question": "Does the college run a mechanical engineering master's program?",
+      "expected_answer": "I could not find this information in the provided dataset.",
+      "expect": "reject"
+    },
+    {
+      "id": "TC-18",
+      "category": "direct_factual",
+      "question": "What is the refund policy if I withdraw from a course?",
+      "expected_answer": "fully refunded|50 percent refund|No refund",
+      "expect": "answer"
+    }
+  ]
+}
